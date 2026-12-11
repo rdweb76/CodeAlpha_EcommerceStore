@@ -1,0 +1,36 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Create account | Northstar Market{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'ecommerce/css/auth.css' %}">{% endblock %}
+{% block content %}
+    <section class="container auth-page">
+        <div class="auth-card">
+            <p class="eyebrow">Join Northstar</p>
+            <h1>Create your account</h1>
+            <p class="muted">Sign up to keep your cart and orders in one place.</p>
+            <form method="post" novalidate data-ajax data-loading-text="Creating account…">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-field{% if field.errors %} field-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <div class="password-field">
+                            {{ field }}
+                            {% if 'password' in field.name %}
+                                <button class="password-toggle" type="button" data-password-toggle="{{ field.id_for_label }}">Show</button>
+                            {% endif %}
+                        </div>
+                        {% if field.help_text %}<div class="help-text">{{ field.help_text|safe }}</div>{% endif %}
+                        {% for error in field.errors %}<p class="field-message">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+                {% endif %}
+                <button class="button button-primary button-full" type="submit">Create account</button>
+            </form>
+            <p class="auth-switch">Already registered? <a href="{% url 'store:login' %}">Log in</a></p>
+        </div>
+    </section>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'ecommerce/js/auth.js' %}" defer></script>{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}My orders | Northstar Market{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'ecommerce/css/orders.css' %}">{% endblock %}
+{% block content %}
+    <section class="container page-section">
+        <div class="page-heading">
+            <p class="eyebrow">Your account</p>
+            <h1>My orders</h1>
+            <p>Keep track of your recent purchases.</p>
+        </div>
+        {% if orders %}
+            <label class="order-filter-label" for="order-filter">Show orders</label>
+            <select id="order-filter" class="order-filter">
+                <option value="all">All statuses</option>
+                {% for value, label in status_choices %}
+                    <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+            </select>
+            <div class="orders-list" id="orders-list" data-refresh-url="{% url 'store:my_orders' %}">
+                {% for order in orders %}
+                    <article class="order-card" data-status="{{ order.status }}">
+                        <div class="order-card-main">
+                            <div>
+                                <p class="product-category">Order #{{ order.pk }}</p>
+                                <h2><a href="{% url 'store:order_detail' order.pk %}">{{ order.created_at|date:"F j, Y" }}</a></h2>
+                                <p class="muted">{{ order.items.count }} item{{ order.items.count|pluralize }} · {{ order.full_name }}</p>
+                            </div>
+                            <div class="order-card-side">
+                                <span class="status-badge status-{{ order.status }}">{{ order.get_status_display }}</span>
+                                <strong>${{ order.total_amount|floatformat:2 }}</strong>
+                                <a class="text-link" href="{% url 'store:order_detail' order.pk %}">View details →</a>
+                            </div>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+            <p class="empty-note" id="orders-empty" hidden>No orders have this status.</p>
+        {% else %}
+            <div class="empty-state">
+                <span class="empty-icon" aria-hidden="true">↗</span>
+                <h2>No orders yet</h2>
+                <p>Your orders will appear here after you complete checkout.</p>
+                <a class="button button-primary" href="{% url 'store:home' %}">Start shopping</a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'ecommerce/js/orders.js' %}" defer></script>{% endblock %}

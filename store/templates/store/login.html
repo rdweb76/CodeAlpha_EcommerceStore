@@ -1,0 +1,36 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Log in | Northstar Market{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'ecommerce/css/auth.css' %}">{% endblock %}
+{% block content %}
+    <section class="container auth-page">
+        <div class="auth-card">
+            <p class="eyebrow">Welcome back</p>
+            <h1>Log in</h1>
+            <p class="muted">Access your cart and order history.</p>
+            <form method="post" novalidate data-ajax data-loading-text="Logging in…">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="form-errors">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>
+                {% endif %}
+                {% for field in form %}
+                    <div class="form-field{% if field.errors %} field-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <div class="password-field">
+                            {{ field }}
+                            {% if field.name == 'password' %}
+                                <button class="password-toggle" type="button" data-password-toggle="{{ field.id_for_label }}">Show</button>
+                            {% endif %}
+                        </div>
+                        {% for error in field.errors %}<p class="field-message">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endfor %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="button button-primary button-full" type="submit">Log in</button>
+            </form>
+            <p class="auth-switch">New to Northstar? <a href="{% url 'store:register' %}">Create an account</a></p>
+        </div>
+    </section>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'ecommerce/js/auth.js' %}" defer></script>{% endblock %}

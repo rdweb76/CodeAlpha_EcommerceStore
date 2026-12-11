@@ -1,0 +1,12 @@
+.auth-page { display: grid; place-items: start center; padding-top: 58px; }
+.auth-card { width: min(100%, 470px); padding: clamp(24px, 5vw, 40px); border: 1px solid var(--line); border-radius: 15px; background: white; box-shadow: 0 16px 44px rgba(27, 47, 39, .06); }
+.auth-card h1 { margin-bottom: 8px; font-size: clamp(2rem, 5vw, 2.65rem); }
+.auth-card > .muted { margin-bottom: 26px; }
+.auth-card form { margin-top: 23px; }
+.auth-card .button { margin-top: 4px; }
+.password-field { position: relative; }
+.password-field input { padding-right: 62px; }
+.password-toggle { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); padding: 5px; border: 0; background: transparent; color: var(--green); font-size: 12px; font-weight: 700; }
+.auth-switch { margin: 22px 0 0; color: var(--muted); text-align: center; font-size: 13px; }
+.auth-switch a { color: var(--green); font-weight: 700; }
+.auth-switch a:hover { text-decoration: underline; }

@@ -1,0 +1,61 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Shop everyday essentials | Northstar Market{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'ecommerce/css/home.css' %}">{% endblock %}
+{% block content %}
+    <section class="hero">
+        <div class="container hero-content">
+            <p class="eyebrow">Good things for everyday</p>
+            <h1>Find your next<br>everyday favourite.</h1>
+            <p class="hero-copy">A considered collection of useful, well-made things for you and your home.</p>
+            <a class="button button-light" href="#products">Explore the collection <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+
+    <section class="container category-section" aria-labelledby="categories-heading">
+        
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Browse by interest</p>
+                <h2 id="categories-heading">Shop categories</h2>
+            </div>
+            <a class="text-link" id="view-all-products" href="{% url 'store:home' %}"{% if not selected_category %} hidden{% endif %}>View all products</a>
+        </div>
+
+        <div class="category-list">
+            
+            {% for category in categories %}
+                <a class="category-card{% if selected_category == category %} category-selected{% endif %}" href="{% url 'store:home' %}?category={{ category.pk }}" data-category-id="{{ category.pk }}" aria-pressed="{% if selected_category == category %}true{% else %}false{% endif %}">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" alt="" loading="lazy">
+                    {% else %}
+                        <span class="category-icon" aria-hidden="true">{{ category.name|first|upper }}</span>
+                    {% endif %}
+                    <span>{{ category.name }}</span>
+                </a>
+            {% empty %}
+                <p class="empty-note">Our categories are being updated. Please check back soon.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="container products-section" id="products" aria-labelledby="products-heading">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">{% if selected_category %}Browsing category{% else %}The collection{% endif %}</p>
+                <h2 id="products-heading">{% if selected_category %}{{ selected_category.name }}{% else %}Thoughtful picks{% endif %}</h2>
+            </div>
+            <label class="search-field">
+                <span class="sr-only">Search products on this page</span>
+                <input id="product-search" type="search" placeholder="Find a product" value="{{ search_query }}">
+                <span aria-hidden="true">⌕</span>
+            </label>
+        </div>
+        <p class="empty-note" id="product-loading" role="status" hidden>Updating products…</p>
+        <div class="product-grid" id="product-grid">
+            {% include 'store/_product_grid.html' %}
+        </div>
+    </section>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'ecommerce/js/home.js' %}" defer></script>{% endblock %}

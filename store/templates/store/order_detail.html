@@ -1,0 +1,37 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Order #{{ order.pk }} | Northstar Market{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'ecommerce/css/orders.css' %}">{% endblock %}
+{% block content %}
+    <section class="container page-section">
+        <a class="back-link" href="{% url 'store:my_orders' %}">← Back to my orders</a>
+        <div class="page-heading order-detail-heading">
+            <p class="eyebrow">Order #{{ order.pk }} · {{ order.created_at|date:"F j, Y" }}</p>
+            <h1>Order details</h1>
+            <span class="status-badge status-{{ order.status }}" data-order-status="{{ order.status }}" data-refresh-url="{% url 'store:order_detail' order.pk %}">{{ order.get_status_display }}</span>
+        </div>
+        <div class="order-detail-layout">
+            <section class="order-detail-card">
+                <h2>Items</h2>
+                {% for item in order.items.all %}
+                    <div class="order-line">
+                        <div>
+                            <strong>{{ item.product_name }}</strong>
+                            <p class="muted">${{ item.price|floatformat:2 }} each · Qty {{ item.quantity }}</p>
+                        </div>
+                        <strong>${{ item.subtotal|floatformat:2 }}</strong>
+                    </div>
+                {% endfor %}
+                <div class="summary-row summary-total"><span>Total</span><strong>${{ order.total_amount|floatformat:2 }}</strong></div>
+            </section>
+            <section class="order-detail-card">
+                <h2>Delivery details</h2>
+                <p><strong>{{ order.full_name }}</strong></p>
+                <p>{{ order.phone }}</p>
+                <p class="address-text">{{ order.address|linebreaksbr }}</p>
+            </section>
+        </div>
+    </section>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'ecommerce/js/orders.js' %}" defer></script>{% endblock %}

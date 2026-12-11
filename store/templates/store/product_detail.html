@@ -1,0 +1,42 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Northstar Market{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'ecommerce/css/product_detail.css' %}">{% endblock %}
+{% block content %}
+    <section class="container detail-page">
+        <a class="back-link" href="{% url 'store:home' %}">← Back to shop</a>
+        <div class="detail-layout">
+            <div class="detail-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <span class="image-placeholder" aria-hidden="true">{{ product.name|first|upper }}</span>
+                {% endif %}
+            </div>
+            <div class="detail-info">
+                <p class="eyebrow">{{ product.category.name }}</p>
+                <h1>{{ product.name }}</h1>
+                <p class="detail-price">${{ product.price|floatformat:2 }}</p>
+                <div class="detail-description">{{ product.description|linebreaks }}</div>
+                {% if product.stock > 0 %}
+                    <p class="stock-note"><span class="stock-dot"></span>{{ product.stock }} available</p>
+                    <form class="add-form" method="post" action="{% url 'store:add_to_cart' product.pk %}" data-ajax data-loading-text="Adding…">
+                        {% csrf_token %}
+                        <label for="quantity">Quantity</label>
+                        <div class="quantity-control">
+                            <button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                            <input id="quantity" name="quantity" type="number" value="1" min="1" max="{{ product.stock }}" required>
+                            <button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button class="button button-primary add-button" type="submit">Add to cart</button>
+                    </form>
+                {% else %}
+                    <p class="stock-note stock-out">Currently out of stock</p>
+                    <button class="button button-disabled" type="button" disabled>Out of stock</button>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+{% block page_scripts %}<script src="{% static 'ecommerce/js/product_detail.js' %}" defer></script>{% endblock %}

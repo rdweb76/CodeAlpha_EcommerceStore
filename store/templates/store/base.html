@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Thoughtfully selected essentials for everyday life.">
+    <title>{% block title %}Northstar Market{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'ecommerce/css/common.css' %}">
+    {% block page_styles %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{% url 'store:home' %}" aria-label="Northstar Market home">
+                <span class="brand-mark" aria-hidden="true">N</span>
+                <span>Northstar <span class="brand-light">Market</span></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+                <span class="sr-only">Toggle navigation</span>
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+                <a href="{% url 'store:home' %}">Shop</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'store:cart' %}">Cart <span id="cart-count"{% if not cart_item_count %} hidden{% endif %}>({{ cart_item_count }})</span></a>
+                    <a href="{% url 'store:my_orders' %}">My orders</a>
+                    <span class="nav-user">Hi, {{ user.username }}</span>
+                    <form class="nav-logout" method="post" action="{% url 'store:logout' %}" data-ajax data-loading-text="Logging out…">
+                        {% csrf_token %}
+                        <button class="nav-link-button" type="submit">Log out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'store:login' %}">Log in</a>
+                    <a class="nav-register" href="{% url 'store:register' %}">Create account</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% if messages %}
+            <div class="container message-stack" aria-live="polite">
+                {% for message in messages %}
+                    <div class="message message-{{ message.tags|default:'info' }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <div class="container message-stack ajax-message-stack" id="ajax-messages" aria-live="polite" aria-atomic="true"></div>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="{% url 'store:home' %}">
+                <span class="brand-mark" aria-hidden="true">N</span>
+                <span>Northstar <span class="brand-light">Market</span></span>
+            </a>
+            <p>Everyday finds, thoughtfully chosen.</p>
+        </div>
+    </footer>
+    <script src="{% static 'ecommerce/js/common.js' %}" defer></script>
+    {% block page_scripts %}{% endblock %}
+</body>
+</html>
