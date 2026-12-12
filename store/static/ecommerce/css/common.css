@@ -76,15 +76,11 @@ h3 { font-size: 1.08rem; }
     letter-spacing: -.045em;
     white-space: nowrap;
 }
-.brand-mark {
+.brand-logo {
     width: 34px;
     height: 34px;
-    display: grid;
-    place-items: center;
-    border-radius: 11px 11px 11px 4px;
-    background: var(--green);
-    color: white;
-    font-size: 17px;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
 .brand-light { color: var(--muted); font-weight: 500; }
 .primary-nav { display: flex; align-items: center; gap: 28px; color: #53615b; font-size: 14px; }
@@ -99,7 +95,7 @@ h3 { font-size: 1.08rem; }
 .site-footer { margin-top: 90px; border-top: 1px solid var(--line); background: #fbfcfa; }
 .footer-inner { min-height: 96px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .footer-brand { font-size: 15px; }
-.footer-brand .brand-mark { width: 30px; height: 30px; font-size: 15px; }
+.footer-brand .brand-logo { width: 30px; height: 30px; }
 .footer-inner p { margin: 0; color: var(--muted); font-size: 13px; }
 
 .button {

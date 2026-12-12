@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Thoughtfully selected essentials for everyday life.">
     <title>{% block title %}Northstar Market{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'ecommerce/images/rdweb.svg' %}">
     <link rel="stylesheet" href="{% static 'ecommerce/css/common.css' %}">
     {% block page_styles %}{% endblock %}
 </head>
@@ -13,7 +14,7 @@
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="{% url 'store:home' %}" aria-label="Northstar Market home">
-                <span class="brand-mark" aria-hidden="true">N</span>
+                <img class="brand-logo" src="{% static 'ecommerce/images/rdweb.svg' %}" alt="">
                 <span>Northstar <span class="brand-light">Market</span></span>
             </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
@@ -53,7 +54,7 @@
     <footer class="site-footer">
         <div class="container footer-inner">
             <a class="brand footer-brand" href="{% url 'store:home' %}">
-                <span class="brand-mark" aria-hidden="true">N</span>
+                <img class="brand-logo" src="{% static 'ecommerce/images/rdweb.svg' %}" alt="">
                 <span>Northstar <span class="brand-light">Market</span></span>
             </a>
             <p>Everyday finds, thoughtfully chosen.</p>
